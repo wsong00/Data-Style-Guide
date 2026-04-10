@@ -363,15 +363,9 @@
 
 <!-- HEADER -->
 <header>
-  <div class="header-kicker">EN.661.370 · Storytelling with Data · Assignment 4</div>
+  <div class="header-kicker">William Song</div>
   <h1>DATA<br>STYLE <em>Guide</em></h1>
-  <p>A reference document establishing the visual language for "The Machine Learns to Talk" — a scrollytelling data story on the 60-year evolution of conversational AI.</p>
-  <div class="header-meta">
-    <div class="meta-item"><span class="label">Story</span><span class="val">The Machine Learns to Talk</span></div>
-    <div class="meta-item"><span class="label">Format</span><span class="val">Scrollytelling webpage</span></div>
-    <div class="meta-item"><span class="label">Audience</span><span class="val">General readers, students</span></div>
-    <div class="meta-item"><span class="label">Sections</span><span class="val">6 data-driven chapters</span></div>
-  </div>
+  <p>A reference guide establishing the visual language for the final data story, a scrollytelling data story on the 60 year evolution of conversational AI.</p>
 </header>
 
 <!-- NAV -->
@@ -391,7 +385,7 @@
   <div class="section" id="colors">
     <div class="section-num">01 — Color</div>
     <h2>Color Palette</h2>
-    <p class="section-desc">The palette is editorial and restrained: a warm off-white paper ground, near-black ink, and three purposeful accents. Each accent color carries a specific semantic role and should not be swapped. The palette was tested for contrast against both the light and dark backgrounds used in the story.</p>
+    <p class="section-desc">The palette is deliberate and restrained: a warm off-white background, near-black ink, and three accent colors, each with a specific job. Colors are never swapped between roles. Every combination was checked for readability on both the light and dark sections of the story.</p>
 
     <div class="swatch-row">
       <div class="swatch" style="background:#f2ede4">
@@ -421,7 +415,7 @@
     </div>
 
     <div class="annotation-line">
-      Color roles: Red = primary data series, emphasis, inflection moments. Gold = secondary data series, milestone callouts. Teal = tertiary series, forward-looking data. Muted grey = supporting body text, axis labels, captions.
+      Each color has one job and sticks to it. Red carries the main data series and key moments. Gold handles the second data series and milestone callouts. Teal is reserved for the third series and any forward-looking sections. Muted grey is for supporting text, axis labels, and captions only.
     </div>
 
     <hr class="rule">
@@ -446,7 +440,7 @@
             <span class="mini-bar-val">$95B</span>
           </div>
         </div>
-        <p class="example-caption">Each color maps to one data series consistently across all charts. The reader learns the encoding once and carries it through the story.</p>
+        <p class="example-caption">Each color belongs to one data series and stays there across every chart. The reader figures it out once and never has to re-learn it.</p>
       </div>
       <div class="dont-box">
         <div class="dont-label">Don't — decorate bars with random color</div>
@@ -478,7 +472,7 @@
           <div style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:#f2ede4; line-height:1">60 <span style="color:#e63946">yrs</span></div>
           <div style="font-size:0.65rem; color:rgba(242,237,228,0.55); margin-top:0.4rem">From ELIZA to ChatGPT</div>
         </div>
-        <p class="example-caption">White text on near-black passes WCAG AA at all sizes. Accent red on dark passes with large type. Always check contrast ratios above 4.5:1.</p>
+        <p class="example-caption">Paper white on near-black ink is highly legible at all sizes. Accent red on dark backgrounds reads clearly at display sizes. Always verify contrast is strong enough to read comfortably without straining.</p>
       </div>
       <div class="dont-box">
         <div class="dont-label">Don't — use muted grey on dark backgrounds</div>
@@ -486,20 +480,18 @@
           <div style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:#6b6b7a; line-height:1">60 <span style="color:#8b8b9a">yrs</span></div>
           <div style="font-size:0.65rem; color:#5a5a6a; margin-top:0.4rem">From ELIZA to ChatGPT</div>
         </div>
-        <p class="example-caption">Muted grey (#6b6b7a) on dark ink fails contrast thresholds and becomes unreadable for low-vision users. Reserve it for light backgrounds only.</p>
+        <p class="example-caption">Muted grey disappears on dark backgrounds and becomes very hard to read. Keep it on light sections only, never on the dark ink background.</p>
       </div>
     </div>
 
-    <div class="annotation-line">
-      Accessibility note: The three accent colors were also checked under Deuteranopia and Protanopia simulation. Red and teal remain distinguishable; gold vs red can be ambiguous for red-green colorblind users — these two are never used as adjacent data series without a secondary encoding (shape, label).
-    </div>
+
   </div>
 
   <!-- ═══════════ 02 TYPOGRAPHY ═══════════ -->
   <div class="section" id="type">
     <div class="section-num">02 — Typography</div>
     <h2>Type System</h2>
-    <p class="section-desc">Three fonts, each with a specific job. Bebas Neue carries the editorial weight of big numbers and section titles. Playfair Display handles quotes and moments that need warmth or irony. DM Mono is the workhorse: body text, captions, labels, data values. No other fonts are used.</p>
+    <p class="section-desc">Three fonts, each with one job. Bebas Neue is for big headlines and numbers. Playfair Display handles quotes and moments that need a warmer, more human feel. DM Mono handles everything else: body text, captions, labels, and data values. No other fonts appear in the story.</p>
 
     <div class="type-row">
       <div class="type-meta">
@@ -534,7 +526,7 @@
         Never for: display headlines (too small at large sizes)
       </div>
       <div>
-        <div class="type-sample-mono">From a 1966 therapy simulation to<br>systems that write code, compose music,<br>and reason — 60 years of conversation.</div>
+        <div class="type-sample-mono">From a 1966 therapy simulation to<br>systems that write code, compose music,<br>and reason, 60 years of conversation.</div>
         <br>
         <div class="type-sample-label">01 — Section Label</div>
       </div>
@@ -568,7 +560,7 @@
   <div class="section" id="anatomy">
     <div class="section-num">03 — Chart Anatomy</div>
     <h2>Anatomy of a Chart</h2>
-    <p class="section-desc">Every chart in the story follows a consistent structure. Below is the annotated template. Elements that are always present: a title, axis labels, gridlines (subtle). Elements that are conditional: legend (only when multiple series), annotation (only when a specific data point needs explanation), source line.</p>
+    <p class="section-desc">Every chart in the story follows the same basic structure. Some elements always appear: a title, axis labels, and light gridlines. Others only show up when needed, like a legend if there are multiple data series, or an annotation when a specific moment in the data needs explaining. Every chart ends with a source line.</p>
 
     <div class="anatomy-wrap">
       <svg class="anatomy-svg" viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg" font-family="DM Mono, monospace">
@@ -624,25 +616,25 @@
     </div>
 
     <div class="annotation-line">
-      Gridlines are always dashed and low-opacity (6–12%). They exist to help the reader measure, not to decorate. Axis labels use DM Mono at 9–11px, never bold. Titles use Bebas Neue. Every chart shows a source line at the bottom in the smallest type size used in the story.
+      Gridlines are always dashed and kept very faint. They help the reader measure values without competing with the data itself. Axis labels are small and never bold. Every chart ends with a source line in the smallest text size used anywhere in the story.
     </div>
 
     <div class="do-dont" style="margin-top:2rem">
       <div class="do-box">
         <div class="do-label">Do — label directly, skip the legend</div>
-        <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" font-family="DM Mono,monospace" style="width:100%">
-          <line x1="10" y1="100" x2="250" y2="100" stroke="rgba(10,10,15,0.1)" stroke-width="1"/>
+        <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" font-family="DM Mono,monospace" style="width:100%; overflow:visible">
+          <line x1="10" y1="100" x2="220" y2="100" stroke="rgba(10,10,15,0.1)" stroke-width="1"/>
           <!-- line 1 -->
-          <polyline points="10,90 60,75 110,55 160,30 210,15 250,10" fill="none" stroke="#e63946" stroke-width="2"/>
-          <text x="252" y="13" fill="#e63946" font-size="8">Users</text>
+          <polyline points="10,90 55,75 100,55 145,30 190,15 220,10" fill="none" stroke="#e63946" stroke-width="2"/>
+          <text x="223" y="14" fill="#e63946" font-size="8" font-family="DM Mono,monospace">Users</text>
           <!-- line 2 -->
-          <polyline points="10,95 60,90 110,82 160,70 210,45 250,38" fill="none" stroke="#f4a261" stroke-width="2"/>
-          <text x="252" y="41" fill="#f4a261" font-size="8">Params</text>
+          <polyline points="10,95 55,90 100,82 145,70 190,50 220,42" fill="none" stroke="#f4a261" stroke-width="2"/>
+          <text x="223" y="46" fill="#f4a261" font-size="8" font-family="DM Mono,monospace">Params</text>
           <!-- x labels -->
           <text x="10" y="112" fill="#6b6b7a" font-size="8">2018</text>
-          <text x="240" y="112" fill="#6b6b7a" font-size="8">2024</text>
+          <text x="200" y="112" fill="#6b6b7a" font-size="8">2024</text>
         </svg>
-        <p class="example-caption">Direct labels at line endpoints eliminate the need to look away from the chart to decode a legend. Use whenever there are 3 or fewer series.</p>
+        <p class="example-caption">Labeling lines directly at their endpoints means the reader never has to look away from the chart. Use this approach whenever there are three or fewer lines.</p>
       </div>
       <div class="dont-box">
         <div class="dont-label">Don't — add a legend when direct labels work</div>
@@ -659,7 +651,7 @@
           <circle cx="68" cy="125" r="3" fill="#f4a261"/>
           <text x="74" y="128" font-size="7" fill="#6b6b7a">Parameters</text>
         </svg>
-        <p class="example-caption">A separate legend box forces the eye to travel between legend and chart. It adds friction without adding information.</p>
+        <p class="example-caption">A legend box forces the reader to look back and forth between the chart and the key. It adds effort without adding anything useful.</p>
       </div>
     </div>
   </div>
@@ -668,7 +660,7 @@
   <div class="section" id="charts">
     <div class="section-num">04 — Chart Types</div>
     <h2>Chart Type Guidance</h2>
-    <p class="section-desc">This story uses four chart types, each chosen for a specific rhetorical purpose. No chart type is used because it looks interesting — each is chosen because it is the clearest encoding for that particular data.</p>
+    <p class="section-desc">This story uses four chart types. Each one was chosen because it is the clearest way to show that particular data, not because it looks interesting.</p>
 
     <table>
       <thead>
@@ -682,27 +674,27 @@
       <tbody>
         <tr>
           <td>Horizontal Bar</td>
-          <td>Parameter arms race — comparing discrete model sizes across time. Bars make magnitude differences immediately legible.</td>
+          <td>Parameter arms race, comparing discrete model sizes across time. Bars make magnitude differences immediately legible.</td>
           <td>Sort by value descending. Always start at zero. Use one fill color per series. Label values at bar end.</td>
           <td>Do not truncate the axis. Do not use 3D effects or rounded caps that obscure the endpoint.</td>
         </tr>
         <tr>
           <td>Line Chart (log scale)</td>
-          <td>Growth over time — user adoption, investment, parameter counts. Log scale is required when data spans multiple orders of magnitude.</td>
+          <td>Growth over time across user adoption, investment, and model size. A logarithmic scale is used because the numbers grow so fast that a standard scale would make all the early years look flat and meaningless.</td>
           <td>Always label the scale type (logarithmic). Annotate inflection points directly on the line. Use dots at data points to show where real observations exist.</td>
-          <td>Do not use a linear scale for data that grows exponentially — it will flatten all early years into illegibility.</td>
+          <td>Do not use a standard scale for data that grows this fast. Everything before 2020 would compress into a flat line at the bottom.</td>
         </tr>
         <tr>
           <td>Inline Progress Bar</td>
-          <td>Timeline entries — showing relative capability, vocabulary size, or user reach within a single card. Provides quick visual anchoring alongside text.</td>
-          <td>Treat bars as a rough encoding, not precise comparison. Always pair with the exact number. Keep height small (3px) — this is decorative support, not primary data.</td>
+          <td>Timeline entries, showing relative capability, vocabulary size, or user reach within a single card. Provides quick visual anchoring alongside text.</td>
+          <td>These bars give a rough sense of scale at a glance, not a precise comparison. Always show the exact number alongside the bar. Keep them thin and understated since they are there to support the text, not replace it.</td>
           <td>Do not use these bars as the primary quantitative comparison. Do not display them without a numeric label.</td>
         </tr>
         <tr>
           <td>Stat Callout</td>
-          <td>Hero moments — single numbers that anchor a section (60 years, 1.8B users). Used when the number itself is the story.</td>
+          <td>Hero moments, single numbers that anchor a section (60 years, 1.8B users). Used when the number itself is the story.</td>
           <td>One number per card. Use Bebas Neue at large size. Pair with one short sentence of context. Use accent color for the unit or key digit only.</td>
-          <td>Do not add comparison bars or secondary numbers to a stat callout — it defeats the purpose. Do not use for numbers that need precision context.</td>
+          <td>Do not add other numbers or comparison elements around a stat callout. The whole point is that the number speaks for itself. Avoid using this format when the number needs a lot of context to make sense.</td>
         </tr>
       </tbody>
     </table>
@@ -743,7 +735,7 @@
   <div class="section" id="labels">
     <div class="section-num">05 — Labels & Text</div>
     <h2>Labels, Titles & Annotations</h2>
-    <p class="section-desc">Text inside and around charts should do only one job at a time: orient (title, axis label), quantify (data label), or explain (annotation). When these roles blur, the chart becomes cluttered. The rules below keep each text element in its lane.</p>
+    <p class="section-desc">Every piece of text in or around a chart should do one thing: either tell the reader where they are, show them a value, or explain what something means. When those roles blur together, charts get cluttered fast. The rules below keep each text element focused.</p>
 
     <div class="do-dont">
       <div class="do-box">
@@ -752,7 +744,7 @@
           <div style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; line-height:1.1; margin-bottom:0.4rem">User growth explodes after ChatGPT</div>
           <div style="font-size:0.6rem; color:var(--muted)">Monthly active users, all AI chat platforms (millions), 2018–2024</div>
         </div>
-        <p class="example-caption">A declarative title tells the reader what to see before they look at the data. The subtitle handles the technical description: what, who, when, unit.</p>
+        <p class="example-caption">A title written as a statement tells the reader what the chart shows before they even look at the data. The smaller subtitle below it handles the details, what the data is, who it covers, and what the unit is.</p>
       </div>
       <div class="dont-box">
         <div class="dont-label">Don't — use a generic title</div>
@@ -771,19 +763,19 @@
           <div style="font-size:0.55rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--accent); margin-bottom:0.4rem">01 — The inflection</div>
           <div style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; line-height:1">The Moment Everything Changed</div>
         </div>
-        <p class="example-caption">A small kicker in accent red tells the reader which section they are in and previews the narrative frame before the headline lands.</p>
+        <p class="example-caption">A small label above the headline in accent red tells the reader where they are in the story and sets up what the section is about before the big title hits.</p>
       </div>
       <div class="dont-box">
         <div class="dont-label">Don't — omit context above a headline</div>
         <div style="padding:1rem 0">
           <div style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; line-height:1; margin-top:1.4rem">The Moment Everything Changed</div>
         </div>
-        <p class="example-caption">A headline without a kicker or section number floats without context. In a multi-section story, the reader loses their place in the narrative arc.</p>
+        <p class="example-caption">A headline on its own has no anchor. In a story with many sections, the reader quickly loses track of where they are and what thread they are following.</p>
       </div>
     </div>
 
     <div class="annotation-line">
-      Annotation style rules: annotations use DM Mono at 9–10px, in accent gold (#f4a261), connected to data points via a dashed line (3px dash, 3px gap, 0.8px weight). Never use annotation boxes/callout bubbles — they take up too much space. Text only, positioned above or to the right of the point.
+      Annotations are written in small gold text and connected to data points with a short dashed line. Never use a box or bubble around annotation text since it takes up too much space and draws the eye away from the data. Keep the label above or to the right of the point it refers to.
     </div>
   </div>
 
@@ -791,12 +783,12 @@
   <div class="section" id="motion">
     <div class="section-num">06 — Motion & Interaction</div>
     <h2>Motion Principles</h2>
-    <p class="section-desc">Animation in this story is scroll-triggered and purposeful. Every animated element reveals itself as the reader arrives at it — reinforcing the narrative of growth and progression. Motion that draws attention to itself without serving the data is removed.</p>
+    <p class="section-desc">Every animation in this story is tied to scrolling. Elements reveal themselves as the reader reaches them, which keeps the pacing of the story in the reader's hands. Any motion that feels showy without actually helping the reader understand the data is cut.</p>
 
     <div class="do-dont">
       <div class="do-box">
         <div class="do-label">Do — trigger on scroll, not on load</div>
-        <p class="example-caption">Bar fills, stat counters, and timeline entries animate in only when they enter the viewport. The reader's scroll controls the pacing of the story — motion and narrative stay in sync. Uses IntersectionObserver with a 0.15 threshold.</p>
+        <p class="example-caption">Charts, counters, and timeline entries only animate when the reader actually reaches them on the page. This keeps the story and the visuals moving together at the reader's own pace.</p>
       </div>
       <div class="dont-box">
         <div class="dont-label">Don't — auto-play all animations on page load</div>
@@ -807,24 +799,24 @@
     <div class="do-dont">
       <div class="do-box">
         <div class="do-label">Do — use staggered delay for grouped elements</div>
-        <p class="example-caption">When multiple cards or bars appear together (parameter rows, capability grid), each element animates in 80–100ms after the previous one. This creates a cascade that reads as a sequence, not a simultaneous dump of information.</p>
+        <p class="example-caption">When a group of cards or bars appears together, each one fades in just slightly after the one before it. This small delay creates a natural reading order instead of everything popping in at once.</p>
       </div>
       <div class="dont-box">
         <div class="dont-label">Don't — make all elements appear simultaneously</div>
-        <p class="example-caption">When 8 cards pop in at once with no delay, the reveal feels mechanical and the reader cannot track the ordering. Stagger encodes the sequence into the motion itself.</p>
+        <p class="example-caption">When everything appears at the same instant, the reveal feels abrupt and the reader has no natural place to start. A small stagger turns a dump of content into a sequence.</p>
       </div>
     </div>
 
     <table style="margin-top:1.5rem">
       <thead>
-        <tr><th>Element</th><th>Animation</th><th>Duration</th><th>Trigger</th></tr>
+        <tr><th>Element</th><th>What it does</th><th>Duration</th><th>When it fires</th></tr>
       </thead>
       <tbody>
-        <tr><td>Section entries</td><td>fadeUp (opacity 0→1, translateY 30px→0)</td><td>0.6–0.9s</td><td>IntersectionObserver 0.15 threshold</td></tr>
-        <tr><td>Bar fills</td><td>width 0%→target, ease-out</td><td>1.2–1.5s</td><td>Parent visible class</td></tr>
-        <tr><td>Stat counters</td><td>JavaScript count-up</td><td>1.8–2.2s</td><td>Page load (hero only)</td></tr>
-        <tr><td>Progress bar</td><td>width tracks scroll position</td><td>Real-time</td><td>scroll event</td></tr>
-        <tr><td>Nav dots</td><td>scale + color on active section</td><td>0.3s</td><td>scroll event</td></tr>
+        <tr><td>Section entries</td><td>Fades in and slides up from slightly below its resting position</td><td>0.7s</td><td>When the element scrolls into view</td></tr>
+        <tr><td>Bar fills</td><td>Grows from zero to its final width, decelerating at the end</td><td>1.3s</td><td>When the containing section scrolls into view</td></tr>
+        <tr><td>Stat counters</td><td>Numbers count up from zero to their final value</td><td>2.0s</td><td>On page load, hero section only</td></tr>
+        <tr><td>Progress bar</td><td>Width reflects how far down the page the reader has scrolled</td><td>Continuous</td><td>Updates as the reader scrolls</td></tr>
+        <tr><td>Nav dots</td><td>Active dot grows and turns red to show current section</td><td>0.3s</td><td>Updates as the reader scrolls</td></tr>
       </tbody>
     </table>
   </div>
@@ -833,7 +825,7 @@
   <div class="section" id="reference">
     <div class="section-num">07 — Quick Reference</div>
     <h2>One-Page Cheat Sheet</h2>
-    <p class="section-desc">Everything in one place for fast decisions during production.</p>
+    <p class="section-desc">A quick lookup for any visual decision that comes up while building the story.</p>
 
     <table>
       <thead><tr><th>Decision</th><th>Answer</th></tr></thead>
@@ -841,19 +833,19 @@
         <tr><td>Primary accent color</td><td>#e63946 — Red. Use for: emphasis, first data series, inflection annotations, kicker text.</td></tr>
         <tr><td>Secondary accent color</td><td>#f4a261 — Gold. Use for: second data series, milestone callouts, annotation lines.</td></tr>
         <tr><td>Third accent color</td><td>#2ec4b6 — Teal. Use for: third data series, forward-looking/future sections.</td></tr>
-        <tr><td>Background (light sections)</td><td>#f2ede4 — Warm paper. Not pure white — reduces harshness and fits editorial aesthetic.</td></tr>
-        <tr><td>Background (dark sections)</td><td>#0a0a0f — Near-black ink. Not #000000 — slightly warmer, easier on eyes.</td></tr>
-        <tr><td>Headline font</td><td>Bebas Neue — all caps, tight leading (0.92–1). Used at 2rem and above only.</td></tr>
-        <tr><td>Accent/quote font</td><td>Playfair Display Italic — used sparingly for pull quotes and one word in hero title.</td></tr>
-        <tr><td>Everything else</td><td>DM Mono — body, captions, labels, kickers, axis text, UI elements.</td></tr>
-        <tr><td>Gridline style</td><td>Dashed, 1px, rgba(ink, 0.06–0.12). Never solid, never prominent.</td></tr>
+        <tr><td>Background (light sections)</td><td>Warm off-white (#f2ede4). Avoids the harshness of pure white and gives the story a more editorial, printed feel.</td></tr>
+        <tr><td>Background (dark sections)</td><td>Near-black (#0a0a0f). Slightly warmer than pure black, which makes it easier to read on screen for longer periods.</td></tr>
+        <tr><td>Headline font</td><td>Bebas Neue, all caps, tightly spaced lines. Only used for large headlines and big number callouts, never for body text.</td></tr>
+        <tr><td>Accent/quote font</td><td>Playfair Display Italic, used sparingly for pull quotes and one word in hero title.</td></tr>
+        <tr><td>Everything else</td><td>DM Mono, body, captions, labels, kickers, axis text, UI elements.</td></tr>
+        <tr><td>Gridline style</td><td>Dashed, very faint. Never solid or heavy. They help readers measure, not decorate.</td></tr>
         <tr><td>Chart titles</td><td>Declarative statements ("Growth explodes after ChatGPT"), not topic labels ("Growth Chart").</td></tr>
         <tr><td>Legend policy</td><td>Avoid. Use direct end-of-line labels whenever possible. Legend only if 4+ series.</td></tr>
-        <tr><td>Annotation style</td><td>DM Mono 9px, gold (#f4a261), dashed connector line. No callout boxes.</td></tr>
+        <tr><td>Annotation style</td><td>Small gold text with a short dashed line pointing to the relevant data point. No boxes or bubbles around the text.</td></tr>
         <tr><td>Bar chart zero rule</td><td>Always start at zero. No exceptions. Truncated axes are not used in this story.</td></tr>
-        <tr><td>Log scale policy</td><td>Use log scale for data spanning 3+ orders of magnitude. Always label it explicitly.</td></tr>
-        <tr><td>Animation trigger</td><td>IntersectionObserver, threshold 0.15. Scroll-driven. Never auto-play on load (except hero counters).</td></tr>
-        <tr><td>Source attribution</td><td>Every chart. DM Mono, 8px, opacity 25–35%. "Source: [Name]" bottom-left below axis.</td></tr>
+        <tr><td>When to use log scale</td><td>Use it whenever the data grows so fast that a standard scale would flatten the early years. Always note that the scale is logarithmic so readers are not misled.</td></tr>
+        <tr><td>Animation timing</td><td>All animations fire when the reader scrolls to them, not on page load. The only exception is the hero counter, which starts immediately when the page opens.</td></tr>
+        <tr><td>Source attribution</td><td>Every chart gets a source line. Keep it small and faint, tucked below the chart in the bottom left corner.</td></tr>
       </tbody>
     </table>
   </div>
@@ -862,7 +854,7 @@
 
 <footer>
   <span>Data Style Guide · The Machine Learns to Talk</span>
-  <span>EN.661.370 Storytelling with Data</span>
+  <span>William Song</span>
 </footer>
 
 </body>
