@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Style Guide — The Machine Learns to Talk</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f2ede4;
+    --accent: #e63946;
+    --gold: #f4a261;
+    --teal: #2ec4b6;
+    --muted: #6b6b7a;
+    --border: rgba(10,10,15,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5rem 8vw 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(242,237,228,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242,237,228,0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .header-kicker {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.95;
+    position: relative;
+  }
+  header h1 em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--accent);
+  }
+  header p {
+    max-width: 520px;
+    margin-top: 1.5rem;
+    color: rgba(242,237,228,0.55);
+    font-size: 0.8rem;
+    line-height: 1.8;
+    position: relative;
+  }
+  .header-meta {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(242,237,228,0.08);
+    position: relative;
+  }
+  .meta-item .label {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(242,237,228,0.35);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .meta-item .val {
+    font-size: 0.75rem;
+    color: rgba(242,237,228,0.7);
+  }
+
+  /* TOC NAV */
+  nav {
+    background: var(--ink);
+    border-top: 1px solid rgba(242,237,228,0.06);
+    padding: 0 8vw;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav a {
+    color: rgba(242,237,228,0.45);
+    text-decoration: none;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 1.5rem 1rem 0;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--paper); border-bottom-color: var(--accent); }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 8vw;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-num {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.75;
+    max-width: 600px;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* DO / DON'T GRID */
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 3rem;
+  }
+
+  .do-box, .dont-box {
+    padding: 2rem;
+    position: relative;
+  }
+  .do-box { background: rgba(46,196,182,0.04); border: 1px solid rgba(46,196,182,0.2); }
+  .dont-box { background: rgba(230,57,70,0.04); border: 1px solid rgba(230,57,70,0.15); }
+
+  .do-label, .dont-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .do-label { color: var(--teal); }
+  .dont-label { color: var(--accent); }
+  .do-label::before { content: '✓'; font-size: 0.8rem; }
+  .dont-label::before { content: '✕'; font-size: 0.8rem; }
+
+  .example-caption {
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+
+  /* ─── COLOR SWATCHES ─── */
+  .swatch-row {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 2rem;
+  }
+  .swatch {
+    flex: 1;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    position: relative;
+  }
+  .swatch-name {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .swatch-hex {
+    font-size: 0.6rem;
+    opacity: 0.7;
+  }
+
+  /* ─── TYPOGRAPHY SPECIMENS ─── */
+  .type-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    align-items: start;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-meta { font-size: 0.65rem; color: var(--muted); line-height: 1.8; }
+  .type-meta strong { color: var(--ink); display: block; margin-bottom: 0.3rem; font-weight: 500; }
+  .type-sample-display { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; line-height: 1; }
+  .type-sample-serif { font-family: 'Playfair Display', serif; font-style: italic; font-size: 2rem; line-height: 1.2; }
+  .type-sample-mono { font-family: 'DM Mono', monospace; font-size: 0.85rem; line-height: 1.7; }
+  .type-sample-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ─── CHART ANATOMY ─── */
+  .anatomy-wrap {
+    background: var(--ink);
+    padding: 2.5rem;
+    border-radius: 2px;
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  .anatomy-svg { width: 100%; height: 260px; }
+
+  /* ─── MINI BAR CHARTS (do/dont) ─── */
+  .mini-chart {
+    width: 100%;
+    background: rgba(10,10,15,0.04);
+    border-radius: 2px;
+    overflow: hidden;
+    padding: 1.2rem;
+  }
+  .mini-chart.dark {
+    background: rgba(10,10,15,0.85);
+    color: var(--paper);
+  }
+  .mini-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .mini-bar-row:last-child { margin-bottom: 0; }
+  .mini-bar-label { font-size: 0.6rem; width: 60px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-bar-track { flex: 1; height: 12px; background: rgba(10,10,15,0.08); border-radius: 1px; overflow: hidden; }
+  .mini-bar-fill { height: 100%; border-radius: 1px; }
+  .mini-bar-val { font-size: 0.6rem; width: 36px; text-align: right; }
+
+  /* COLOR BLINDNESS DEMO */
+  .cb-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .cb-swatch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.65rem;
+  }
+  .cb-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
+
+  /* GRID RULE */
+  .rule { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  /* REFERENCE TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+    margin-top: 1rem;
+  }
+  th {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    background: rgba(10,10,15,0.05);
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { color: var(--muted); font-size: 0.65rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 680px) {
+    .do-dont { grid-template-columns: 1fr; }
+    .type-row { grid-template-columns: 1fr; }
+    nav a { padding: 1rem 1rem 1rem 0; }
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.2em 0.7em;
+    border-radius: 2px;
+    margin-right: 0.4rem;
+  }
+  .tag-do { background: rgba(46,196,182,0.12); color: #1a8a7e; }
+  .tag-dont { background: rgba(230,57,70,0.1); color: #c0392b; }
+
+  .annotation-line {
+    font-size: 0.6rem;
+    color: var(--muted);
+    border-left: 2px solid var(--accent);
+    padding-left: 0.75rem;
+    margin: 1rem 0;
+    line-height: 1.7;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(242,237,228,0.3);
+    padding: 2.5rem 8vw;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-kicker">EN.661.370 · Storytelling with Data · Assignment 4</div>
+  <h1>DATA<br>STYLE <em>Guide</em></h1>
+  <p>A reference document establishing the visual language for "The Machine Learns to Talk" — a scrollytelling data story on the 60-year evolution of conversational AI.</p>
+  <div class="header-meta">
+    <div class="meta-item"><span class="label">Story</span><span class="val">The Machine Learns to Talk</span></div>
+    <div class="meta-item"><span class="label">Format</span><span class="val">Scrollytelling webpage</span></div>
+    <div class="meta-item"><span class="label">Audience</span><span class="val">General readers, students</span></div>
+    <div class="meta-item"><span class="label">Sections</span><span class="val">6 data-driven chapters</span></div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#colors">01 Color</a>
+  <a href="#type">02 Typography</a>
+  <a href="#anatomy">03 Chart Anatomy</a>
+  <a href="#charts">04 Chart Types</a>
+  <a href="#labels">05 Labels & Text</a>
+  <a href="#motion">06 Motion</a>
+  <a href="#reference">07 Quick Reference</a>
+</nav>
+
+<main>
+
+  <!-- ═══════════ 01 COLOR ═══════════ -->
+  <div class="section" id="colors">
+    <div class="section-num">01 — Color</div>
+    <h2>Color Palette</h2>
+    <p class="section-desc">The palette is editorial and restrained: a warm off-white paper ground, near-black ink, and three purposeful accents. Each accent color carries a specific semantic role and should not be swapped. The palette was tested for contrast against both the light and dark backgrounds used in the story.</p>
+
+    <div class="swatch-row">
+      <div class="swatch" style="background:#f2ede4">
+        <span class="swatch-name" style="color:#0a0a0f">Paper</span>
+        <span class="swatch-hex" style="color:#0a0a0f">#f2ede4</span>
+      </div>
+      <div class="swatch" style="background:#0a0a0f">
+        <span class="swatch-name" style="color:#f2ede4">Ink</span>
+        <span class="swatch-hex" style="color:#f2ede4">#0a0a0f</span>
+      </div>
+      <div class="swatch" style="background:#e63946">
+        <span class="swatch-name" style="color:#fff">Accent Red</span>
+        <span class="swatch-hex" style="color:#fff">#e63946</span>
+      </div>
+      <div class="swatch" style="background:#f4a261">
+        <span class="swatch-name" style="color:#fff">Gold</span>
+        <span class="swatch-hex" style="color:#fff">#f4a261</span>
+      </div>
+      <div class="swatch" style="background:#2ec4b6">
+        <span class="swatch-name" style="color:#fff">Teal</span>
+        <span class="swatch-hex" style="color:#fff">#2ec4b6</span>
+      </div>
+      <div class="swatch" style="background:#6b6b7a">
+        <span class="swatch-name" style="color:#fff">Muted</span>
+        <span class="swatch-hex" style="color:#fff">#6b6b7a</span>
+      </div>
+    </div>
+
+    <div class="annotation-line">
+      Color roles: Red = primary data series, emphasis, inflection moments. Gold = secondary data series, milestone callouts. Teal = tertiary series, forward-looking data. Muted grey = supporting body text, axis labels, captions.
+    </div>
+
+    <hr class="rule">
+
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="do-label">Do — use color to encode meaning</div>
+        <div class="mini-chart">
+          <div class="mini-bar-row">
+            <span class="mini-bar-label">Users</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:85%; background:#e63946"></div></div>
+            <span class="mini-bar-val">1.8B</span>
+          </div>
+          <div class="mini-bar-row">
+            <span class="mini-bar-label">Params</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:60%; background:#f4a261"></div></div>
+            <span class="mini-bar-val">1.5T</span>
+          </div>
+          <div class="mini-bar-row">
+            <span class="mini-bar-label">Invest.</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:40%; background:#2ec4b6"></div></div>
+            <span class="mini-bar-val">$95B</span>
+          </div>
+        </div>
+        <p class="example-caption">Each color maps to one data series consistently across all charts. The reader learns the encoding once and carries it through the story.</p>
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">Don't — decorate bars with random color</div>
+        <div class="mini-chart">
+          <div class="mini-bar-row">
+            <span class="mini-bar-label">Users</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:85%; background:#9b59b6"></div></div>
+            <span class="mini-bar-val">1.8B</span>
+          </div>
+          <div class="mini-bar-row">
+            <span class="mini-bar-label">Params</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:60%; background:#e74c3c"></div></div>
+            <span class="mini-bar-val">1.5T</span>
+          </div>
+          <div class="mini-bar-row">
+            <span class="mini-bar-label">Invest.</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:40%; background:#3498db"></div></div>
+            <span class="mini-bar-val">$95B</span>
+          </div>
+        </div>
+        <p class="example-caption">Random color assignment breaks the encoding and forces the reader to re-read the legend every time. Avoid using color purely for decoration.</p>
+      </div>
+    </div>
+
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="do-label">Do — ensure contrast on dark backgrounds</div>
+        <div class="mini-chart dark">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:#f2ede4; line-height:1">60 <span style="color:#e63946">yrs</span></div>
+          <div style="font-size:0.65rem; color:rgba(242,237,228,0.55); margin-top:0.4rem">From ELIZA to ChatGPT</div>
+        </div>
+        <p class="example-caption">White text on near-black passes WCAG AA at all sizes. Accent red on dark passes with large type. Always check contrast ratios above 4.5:1.</p>
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">Don't — use muted grey on dark backgrounds</div>
+        <div class="mini-chart dark">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:#6b6b7a; line-height:1">60 <span style="color:#8b8b9a">yrs</span></div>
+          <div style="font-size:0.65rem; color:#5a5a6a; margin-top:0.4rem">From ELIZA to ChatGPT</div>
+        </div>
+        <p class="example-caption">Muted grey (#6b6b7a) on dark ink fails contrast thresholds and becomes unreadable for low-vision users. Reserve it for light backgrounds only.</p>
+      </div>
+    </div>
+
+    <div class="annotation-line">
+      Accessibility note: The three accent colors were also checked under Deuteranopia and Protanopia simulation. Red and teal remain distinguishable; gold vs red can be ambiguous for red-green colorblind users — these two are never used as adjacent data series without a secondary encoding (shape, label).
+    </div>
+  </div>
+
+  <!-- ═══════════ 02 TYPOGRAPHY ═══════════ -->
+  <div class="section" id="type">
+    <div class="section-num">02 — Typography</div>
+    <h2>Type System</h2>
+    <p class="section-desc">Three fonts, each with a specific job. Bebas Neue carries the editorial weight of big numbers and section titles. Playfair Display handles quotes and moments that need warmth or irony. DM Mono is the workhorse: body text, captions, labels, data values. No other fonts are used.</p>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <strong>Bebas Neue</strong>
+        Display / Titles / Big Numbers<br>
+        Use for: section headers, stat callouts, hero text, timeline years<br>
+        Never for: body copy, captions, data labels
+      </div>
+      <div>
+        <div class="type-sample-display">The Machine</div>
+        <div class="type-sample-display" style="color:var(--accent)">1.8B</div>
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <strong>Playfair Display Italic</strong>
+        Accent / Quotes / Subheadings<br>
+        Use for: pull quotes, italicized headline moments, hero title accent words<br>
+        Never for: data labels, axis text, UI elements
+      </div>
+      <div>
+        <div class="type-sample-serif">"The machine learns<br>to understand us."</div>
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <strong>DM Mono</strong>
+        Body / Labels / Captions / UI<br>
+        Use for: all body copy, axis labels, data annotations, kickers, nav items, captions<br>
+        Never for: display headlines (too small at large sizes)
+      </div>
+      <div>
+        <div class="type-sample-mono">From a 1966 therapy simulation to<br>systems that write code, compose music,<br>and reason — 60 years of conversation.</div>
+        <br>
+        <div class="type-sample-label">01 — Section Label</div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="do-label">Do — use scale to create clear hierarchy</div>
+        <div style="padding: 1rem 0">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:2.2rem; line-height:1; margin-bottom:0.3rem">The Timeline</div>
+          <div style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:0.5rem">1966 — Present</div>
+          <div style="font-size:0.78rem; color:var(--muted); line-height:1.7">Each system marked a leap — not just in technology, but in how humans relate to machines.</div>
+        </div>
+        <p class="example-caption">Three clear levels: display title, kicker label, body. The reader's eye moves naturally from large to small.</p>
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">Don't — use similar sizes for different roles</div>
+        <div style="padding: 1rem 0">
+          <div style="font-family:'DM Mono',monospace; font-size:1rem; font-weight:500; margin-bottom:0.4rem">The Timeline</div>
+          <div style="font-family:'DM Mono',monospace; font-size:0.9rem; color:var(--muted); margin-bottom:0.4rem">1966 — Present</div>
+          <div style="font-family:'DM Mono',monospace; font-size:0.85rem; color:var(--muted); line-height:1.7">Each system marked a leap — not just in technology, but in how humans relate to machines.</div>
+        </div>
+        <p class="example-caption">When title and body are the same font at similar sizes, hierarchy collapses. The reader doesn't know where to start.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 03 CHART ANATOMY ═══════════ -->
+  <div class="section" id="anatomy">
+    <div class="section-num">03 — Chart Anatomy</div>
+    <h2>Anatomy of a Chart</h2>
+    <p class="section-desc">Every chart in the story follows a consistent structure. Below is the annotated template. Elements that are always present: a title, axis labels, gridlines (subtle). Elements that are conditional: legend (only when multiple series), annotation (only when a specific data point needs explanation), source line.</p>
+
+    <div class="anatomy-wrap">
+      <svg class="anatomy-svg" viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg" font-family="DM Mono, monospace">
+
+        <!-- Grid -->
+        <line x1="80" y1="20" x2="80" y2="190" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+        <line x1="80" y1="190" x2="660" y2="190" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
+        <line x1="80" y1="130" x2="660" y2="130" stroke="rgba(242,237,228,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="80" y1="80" x2="660" y2="80" stroke="rgba(242,237,228,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+
+        <!-- Bars -->
+        <rect x="110" y="160" width="50" height="30" fill="#e63946" opacity="0.8" rx="1"/>
+        <rect x="200" y="145" width="50" height="45" fill="#e63946" opacity="0.8" rx="1"/>
+        <rect x="290" y="120" width="50" height="70" fill="#e63946" opacity="0.8" rx="1"/>
+        <rect x="380" y="85" width="50" height="105" fill="#e63946" opacity="0.8" rx="1"/>
+        <rect x="470" y="45" width="50" height="145" fill="#e63946" rx="1"/>
+        <rect x="560" y="30" width="50" height="160" fill="#e63946" rx="1"/>
+
+        <!-- Annotation arrow -->
+        <line x1="500" y1="44" x2="560" y2="25" stroke="#f4a261" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <circle cx="500" cy="44" r="3" fill="#f4a261"/>
+        <text x="564" y="22" fill="#f4a261" font-size="9" letter-spacing="0.08em">CHATGPT LAUNCH →</text>
+
+        <!-- Y axis labels -->
+        <text x="72" y="193" fill="rgba(242,237,228,0.4)" font-size="9" text-anchor="end">0</text>
+        <text x="72" y="133" fill="rgba(242,237,228,0.4)" font-size="9" text-anchor="end">500M</text>
+        <text x="72" y="83" fill="rgba(242,237,228,0.4)" font-size="9" text-anchor="end">1B</text>
+
+        <!-- X axis labels -->
+        <text x="135" y="205" fill="rgba(242,237,228,0.4)" font-size="9" text-anchor="middle">2019</text>
+        <text x="225" y="205" fill="rgba(242,237,228,0.4)" font-size="9" text-anchor="middle">2020</text>
+        <text x="315" y="205" fill="rgba(242,237,228,0.4)" font-size="9" text-anchor="middle">2021</text>
+        <text x="405" y="205" fill="rgba(242,237,228,0.4)" font-size="9" text-anchor="middle">2022</text>
+        <text x="495" y="205" fill="rgba(242,237,228,0.4)" font-size="9" text-anchor="middle">2023</text>
+        <text x="585" y="205" fill="rgba(242,237,228,0.4)" font-size="9" text-anchor="middle">2024</text>
+
+        <!-- Anatomy labels with lines -->
+        <!-- Title -->
+        <line x1="80" y1="12" x2="200" y2="12" stroke="var(--teal)" stroke-width="0.8" stroke-dasharray="3,3"/>
+        <text x="205" y="15" fill="var(--teal)" font-size="8.5" letter-spacing="0.12em">CHART TITLE (Bebas Neue)</text>
+
+        <!-- Y axis label -->
+        <line x1="14" y1="105" x2="55" y2="105" stroke="var(--gold)" stroke-width="0.8" stroke-dasharray="3,3"/>
+        <text x="10" y="78" fill="var(--gold)" font-size="8" letter-spacing="0.08em" writing-mode="vertical-rl" transform="rotate(180,14,105)">Y AXIS LABEL</text>
+
+        <!-- Gridlines -->
+        <line x1="240" y1="80" x2="280" y2="65" stroke="rgba(242,237,228,0.3)" stroke-width="0.8" stroke-dasharray="3,3"/>
+        <text x="282" y="63" fill="rgba(242,237,228,0.5)" font-size="8" letter-spacing="0.08em">SUBTLE GRIDLINES</text>
+
+        <!-- Source -->
+        <text x="80" y="228" fill="rgba(242,237,228,0.25)" font-size="8" letter-spacing="0.06em">SOURCE: STANFORD AI INDEX, OUR WORLD IN DATA</text>
+      </svg>
+    </div>
+
+    <div class="annotation-line">
+      Gridlines are always dashed and low-opacity (6–12%). They exist to help the reader measure, not to decorate. Axis labels use DM Mono at 9–11px, never bold. Titles use Bebas Neue. Every chart shows a source line at the bottom in the smallest type size used in the story.
+    </div>
+
+    <div class="do-dont" style="margin-top:2rem">
+      <div class="do-box">
+        <div class="do-label">Do — label directly, skip the legend</div>
+        <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" font-family="DM Mono,monospace" style="width:100%">
+          <line x1="10" y1="100" x2="250" y2="100" stroke="rgba(10,10,15,0.1)" stroke-width="1"/>
+          <!-- line 1 -->
+          <polyline points="10,90 60,75 110,55 160,30 210,15 250,10" fill="none" stroke="#e63946" stroke-width="2"/>
+          <text x="252" y="13" fill="#e63946" font-size="8">Users</text>
+          <!-- line 2 -->
+          <polyline points="10,95 60,90 110,82 160,70 210,45 250,38" fill="none" stroke="#f4a261" stroke-width="2"/>
+          <text x="252" y="41" fill="#f4a261" font-size="8">Params</text>
+          <!-- x labels -->
+          <text x="10" y="112" fill="#6b6b7a" font-size="8">2018</text>
+          <text x="240" y="112" fill="#6b6b7a" font-size="8">2024</text>
+        </svg>
+        <p class="example-caption">Direct labels at line endpoints eliminate the need to look away from the chart to decode a legend. Use whenever there are 3 or fewer series.</p>
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">Don't — add a legend when direct labels work</div>
+        <svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg" font-family="DM Mono,monospace" style="width:100%">
+          <line x1="10" y1="100" x2="250" y2="100" stroke="rgba(10,10,15,0.08)" stroke-width="1"/>
+          <polyline points="10,90 60,75 110,55 160,30 210,15 250,10" fill="none" stroke="#e63946" stroke-width="2"/>
+          <polyline points="10,95 60,90 110,82 160,70 210,45 250,38" fill="none" stroke="#f4a261" stroke-width="2"/>
+          <text x="10" y="112" fill="#6b6b7a" font-size="8">2018</text>
+          <text x="240" y="112" fill="#6b6b7a" font-size="8">2024</text>
+          <!-- Legend box -->
+          <rect x="10" y="118" width="120" height="14" fill="rgba(10,10,15,0.05)" rx="1"/>
+          <circle cx="20" cy="125" r="3" fill="#e63946"/>
+          <text x="26" y="128" font-size="7" fill="#6b6b7a">Users</text>
+          <circle cx="68" cy="125" r="3" fill="#f4a261"/>
+          <text x="74" y="128" font-size="7" fill="#6b6b7a">Parameters</text>
+        </svg>
+        <p class="example-caption">A separate legend box forces the eye to travel between legend and chart. It adds friction without adding information.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 04 CHART TYPES ═══════════ -->
+  <div class="section" id="charts">
+    <div class="section-num">04 — Chart Types</div>
+    <h2>Chart Type Guidance</h2>
+    <p class="section-desc">This story uses four chart types, each chosen for a specific rhetorical purpose. No chart type is used because it looks interesting — each is chosen because it is the clearest encoding for that particular data.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Chart Type</th>
+          <th>Used For</th>
+          <th>Rules</th>
+          <th>Avoid</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Horizontal Bar</td>
+          <td>Parameter arms race — comparing discrete model sizes across time. Bars make magnitude differences immediately legible.</td>
+          <td>Sort by value descending. Always start at zero. Use one fill color per series. Label values at bar end.</td>
+          <td>Do not truncate the axis. Do not use 3D effects or rounded caps that obscure the endpoint.</td>
+        </tr>
+        <tr>
+          <td>Line Chart (log scale)</td>
+          <td>Growth over time — user adoption, investment, parameter counts. Log scale is required when data spans multiple orders of magnitude.</td>
+          <td>Always label the scale type (logarithmic). Annotate inflection points directly on the line. Use dots at data points to show where real observations exist.</td>
+          <td>Do not use a linear scale for data that grows exponentially — it will flatten all early years into illegibility.</td>
+        </tr>
+        <tr>
+          <td>Inline Progress Bar</td>
+          <td>Timeline entries — showing relative capability, vocabulary size, or user reach within a single card. Provides quick visual anchoring alongside text.</td>
+          <td>Treat bars as a rough encoding, not precise comparison. Always pair with the exact number. Keep height small (3px) — this is decorative support, not primary data.</td>
+          <td>Do not use these bars as the primary quantitative comparison. Do not display them without a numeric label.</td>
+        </tr>
+        <tr>
+          <td>Stat Callout</td>
+          <td>Hero moments — single numbers that anchor a section (60 years, 1.8B users). Used when the number itself is the story.</td>
+          <td>One number per card. Use Bebas Neue at large size. Pair with one short sentence of context. Use accent color for the unit or key digit only.</td>
+          <td>Do not add comparison bars or secondary numbers to a stat callout — it defeats the purpose. Do not use for numbers that need precision context.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr class="rule">
+
+    <div class="do-dont" style="margin-top:1.5rem">
+      <div class="do-box">
+        <div class="do-label">Do — annotate the inflection directly</div>
+        <svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg" font-family="DM Mono,monospace" style="width:100%">
+          <line x1="20" y1="90" x2="240" y2="90" stroke="rgba(10,10,15,0.1)" stroke-width="1"/>
+          <line x1="20" y1="90" x2="20" y2="10" stroke="rgba(10,10,15,0.1)" stroke-width="1"/>
+          <polyline points="20,85 60,82 100,78 140,68 180,30 220,12" fill="none" stroke="#e63946" stroke-width="2"/>
+          <!-- inflection annotation -->
+          <circle cx="180" cy="30" r="4" fill="none" stroke="#f4a261" stroke-width="1.5"/>
+          <line x1="180" y1="26" x2="180" y2="10" stroke="#f4a261" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="145" y="9" fill="#f4a261" font-size="7.5" letter-spacing="0.06em">ChatGPT '22</text>
+          <text x="22" y="98" fill="#6b6b7a" font-size="7">2018</text>
+          <text x="210" y="98" fill="#6b6b7a" font-size="7">2024</text>
+        </svg>
+        <p class="example-caption">Annotating the inflection point directly tells the reader why the line changes shape. The story and the chart reinforce each other.</p>
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">Don't — show the pattern with no explanation</div>
+        <svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg" font-family="DM Mono,monospace" style="width:100%">
+          <line x1="20" y1="90" x2="240" y2="90" stroke="rgba(10,10,15,0.08)" stroke-width="1"/>
+          <line x1="20" y1="90" x2="20" y2="10" stroke="rgba(10,10,15,0.08)" stroke-width="1"/>
+          <polyline points="20,85 60,82 100,78 140,68 180,30 220,12" fill="none" stroke="#e63946" stroke-width="2"/>
+          <text x="22" y="98" fill="#6b6b7a" font-size="7">2018</text>
+          <text x="210" y="98" fill="#6b6b7a" font-size="7">2024</text>
+        </svg>
+        <p class="example-caption">An unannotated spike leaves the reader to guess at the cause. In a data story, every significant pattern should have a label or an adjacent sentence explaining it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 05 LABELS & TEXT ═══════════ -->
+  <div class="section" id="labels">
+    <div class="section-num">05 — Labels & Text</div>
+    <h2>Labels, Titles & Annotations</h2>
+    <p class="section-desc">Text inside and around charts should do only one job at a time: orient (title, axis label), quantify (data label), or explain (annotation). When these roles blur, the chart becomes cluttered. The rules below keep each text element in its lane.</p>
+
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="do-label">Do — write titles as takeaways</div>
+        <div style="padding:1rem 0">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; line-height:1.1; margin-bottom:0.4rem">User growth explodes after ChatGPT</div>
+          <div style="font-size:0.6rem; color:var(--muted)">Monthly active users, all AI chat platforms (millions), 2018–2024</div>
+        </div>
+        <p class="example-caption">A declarative title tells the reader what to see before they look at the data. The subtitle handles the technical description: what, who, when, unit.</p>
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">Don't — use a generic title</div>
+        <div style="padding:1rem 0">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; line-height:1.1; margin-bottom:0.4rem; color:var(--muted)">AI User Chart</div>
+          <div style="font-size:0.6rem; color:var(--muted)">2018–2024</div>
+        </div>
+        <p class="example-caption">A topic label ("AI User Chart") says nothing about the data. The reader must do interpretive work that the title could have done for them.</p>
+      </div>
+    </div>
+
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="do-label">Do — use kicker labels to orient the reader</div>
+        <div style="padding:1rem 0">
+          <div style="font-size:0.55rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--accent); margin-bottom:0.4rem">01 — The inflection</div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; line-height:1">The Moment Everything Changed</div>
+        </div>
+        <p class="example-caption">A small kicker in accent red tells the reader which section they are in and previews the narrative frame before the headline lands.</p>
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">Don't — omit context above a headline</div>
+        <div style="padding:1rem 0">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; line-height:1; margin-top:1.4rem">The Moment Everything Changed</div>
+        </div>
+        <p class="example-caption">A headline without a kicker or section number floats without context. In a multi-section story, the reader loses their place in the narrative arc.</p>
+      </div>
+    </div>
+
+    <div class="annotation-line">
+      Annotation style rules: annotations use DM Mono at 9–10px, in accent gold (#f4a261), connected to data points via a dashed line (3px dash, 3px gap, 0.8px weight). Never use annotation boxes/callout bubbles — they take up too much space. Text only, positioned above or to the right of the point.
+    </div>
+  </div>
+
+  <!-- ═══════════ 06 MOTION ═══════════ -->
+  <div class="section" id="motion">
+    <div class="section-num">06 — Motion & Interaction</div>
+    <h2>Motion Principles</h2>
+    <p class="section-desc">Animation in this story is scroll-triggered and purposeful. Every animated element reveals itself as the reader arrives at it — reinforcing the narrative of growth and progression. Motion that draws attention to itself without serving the data is removed.</p>
+
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="do-label">Do — trigger on scroll, not on load</div>
+        <p class="example-caption">Bar fills, stat counters, and timeline entries animate in only when they enter the viewport. The reader's scroll controls the pacing of the story — motion and narrative stay in sync. Uses IntersectionObserver with a 0.15 threshold.</p>
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">Don't — auto-play all animations on page load</div>
+        <p class="example-caption">Animating everything immediately means the reader misses the reveals while still reading the introduction. Motion should reward arrival at each section, not rush ahead of the story.</p>
+      </div>
+    </div>
+
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="do-label">Do — use staggered delay for grouped elements</div>
+        <p class="example-caption">When multiple cards or bars appear together (parameter rows, capability grid), each element animates in 80–100ms after the previous one. This creates a cascade that reads as a sequence, not a simultaneous dump of information.</p>
+      </div>
+      <div class="dont-box">
+        <div class="dont-label">Don't — make all elements appear simultaneously</div>
+        <p class="example-caption">When 8 cards pop in at once with no delay, the reveal feels mechanical and the reader cannot track the ordering. Stagger encodes the sequence into the motion itself.</p>
+      </div>
+    </div>
+
+    <table style="margin-top:1.5rem">
+      <thead>
+        <tr><th>Element</th><th>Animation</th><th>Duration</th><th>Trigger</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Section entries</td><td>fadeUp (opacity 0→1, translateY 30px→0)</td><td>0.6–0.9s</td><td>IntersectionObserver 0.15 threshold</td></tr>
+        <tr><td>Bar fills</td><td>width 0%→target, ease-out</td><td>1.2–1.5s</td><td>Parent visible class</td></tr>
+        <tr><td>Stat counters</td><td>JavaScript count-up</td><td>1.8–2.2s</td><td>Page load (hero only)</td></tr>
+        <tr><td>Progress bar</td><td>width tracks scroll position</td><td>Real-time</td><td>scroll event</td></tr>
+        <tr><td>Nav dots</td><td>scale + color on active section</td><td>0.3s</td><td>scroll event</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════ 07 QUICK REFERENCE ═══════════ -->
+  <div class="section" id="reference">
+    <div class="section-num">07 — Quick Reference</div>
+    <h2>One-Page Cheat Sheet</h2>
+    <p class="section-desc">Everything in one place for fast decisions during production.</p>
+
+    <table>
+      <thead><tr><th>Decision</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td>Primary accent color</td><td>#e63946 — Red. Use for: emphasis, first data series, inflection annotations, kicker text.</td></tr>
+        <tr><td>Secondary accent color</td><td>#f4a261 — Gold. Use for: second data series, milestone callouts, annotation lines.</td></tr>
+        <tr><td>Third accent color</td><td>#2ec4b6 — Teal. Use for: third data series, forward-looking/future sections.</td></tr>
+        <tr><td>Background (light sections)</td><td>#f2ede4 — Warm paper. Not pure white — reduces harshness and fits editorial aesthetic.</td></tr>
+        <tr><td>Background (dark sections)</td><td>#0a0a0f — Near-black ink. Not #000000 — slightly warmer, easier on eyes.</td></tr>
+        <tr><td>Headline font</td><td>Bebas Neue — all caps, tight leading (0.92–1). Used at 2rem and above only.</td></tr>
+        <tr><td>Accent/quote font</td><td>Playfair Display Italic — used sparingly for pull quotes and one word in hero title.</td></tr>
+        <tr><td>Everything else</td><td>DM Mono — body, captions, labels, kickers, axis text, UI elements.</td></tr>
+        <tr><td>Gridline style</td><td>Dashed, 1px, rgba(ink, 0.06–0.12). Never solid, never prominent.</td></tr>
+        <tr><td>Chart titles</td><td>Declarative statements ("Growth explodes after ChatGPT"), not topic labels ("Growth Chart").</td></tr>
+        <tr><td>Legend policy</td><td>Avoid. Use direct end-of-line labels whenever possible. Legend only if 4+ series.</td></tr>
+        <tr><td>Annotation style</td><td>DM Mono 9px, gold (#f4a261), dashed connector line. No callout boxes.</td></tr>
+        <tr><td>Bar chart zero rule</td><td>Always start at zero. No exceptions. Truncated axes are not used in this story.</td></tr>
+        <tr><td>Log scale policy</td><td>Use log scale for data spanning 3+ orders of magnitude. Always label it explicitly.</td></tr>
+        <tr><td>Animation trigger</td><td>IntersectionObserver, threshold 0.15. Scroll-driven. Never auto-play on load (except hero counters).</td></tr>
+        <tr><td>Source attribution</td><td>Every chart. DM Mono, 8px, opacity 25–35%. "Source: [Name]" bottom-left below axis.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer>
+  <span>Data Style Guide · The Machine Learns to Talk</span>
+  <span>EN.661.370 Storytelling with Data</span>
+</footer>
+
+</body>
+</html>
